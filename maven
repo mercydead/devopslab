@@ -1,0 +1,75 @@
+create maven project:
+  -> keep it default press next
+    -> catalog : Internal -> maven - archetype -quickstart 1.1 or 1.5
+      -> group Id , artifact id : should be same
+        -> downloading : yes -> build success
+
+Install dependencies : pom.xml
+
+<dependency>
+
+    <groupId>tools.jackson.dataformat</groupId>
+
+    <artifactId>jackson-dataformat-xml</artifactId>
+
+    <version>3.0.3</version>
+
+</dependency>
+ 
+   
+
+xml file 
+
+<Person>
+        <FirstName>John</FirstName>
+        <LastName>Doe</LastName>
+    </Person>
+    <Person>
+        <FirstName>Jane</FirstName>
+        <LastName>Smith</LastName>
+    </Person>
+</People>
+
+
+
+ 
+
+java class 
+
+  
+
+------------------------
+
+import javax.xml.parsers.*;
+
+import org.w3c.dom.*;
+
+import java.io.File;
+
+public class XMLProgam {
+
+    public static void main(String[] args) throws Exception {
+
+        Document doc = DocumentBuilderFactory.newInstance()
+
+                           .newDocumentBuilder()
+
+                           .parse(new File("XML/student.xml"));
+
+        NodeList list = doc.getElementsByTagName("Person");
+
+        for (int i = 0; i < list.getLength(); i++) {
+
+            Element p = (Element) list.item(i);
+
+            String fn = p.getElementsByTagName("FirstName").item(0).getTextContent();
+
+            String ln = p.getElementsByTagName("LastName").item(0).getTextContent();
+
+            System.out.println(fn + " " + ln);
+
+        }
+
+    }
+
+}
